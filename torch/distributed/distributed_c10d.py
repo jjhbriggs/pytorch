@@ -6588,6 +6588,8 @@ def record_comm(name: str):
         name (str): The profiling name to associate with collectives.
 
     Example::
+        >>> # xdoctest: +SKIP("need process group init")
+        >>> import torch.distributed as dist
         >>> with dist.record_comm("FSDP::all_gather (layer1)"):
         ...     dist.all_gather_into_tensor(output, input, group=pg)
     """
