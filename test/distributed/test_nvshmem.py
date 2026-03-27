@@ -267,8 +267,14 @@ class NVSHMEMSymmetricMemoryTest(MultiProcContinuousTest):
     @parametrize(
         "put_with_signal_op, wait_for_signal_op",
         [
-            (torch.ops.symm_mem.nvshmem_put_with_signal, torch.ops.symm_mem.nvshmem_wait_for_signal),
-            (torch.ops.symm_mem.shmem_put_with_signal, torch.ops.symm_mem.shmem_wait_for_signal),
+            (
+                torch.ops.symm_mem.nvshmem_put_with_signal,
+                torch.ops.symm_mem.nvshmem_wait_for_signal,
+            ),
+            (
+                torch.ops.symm_mem.shmem_put_with_signal,
+                torch.ops.symm_mem.shmem_wait_for_signal,
+            ),
         ],
     )
     def test_nvshmem_put(self, put_with_signal_op, wait_for_signal_op) -> None:
